@@ -132,7 +132,8 @@ async function placeOrder(symbol, side, qty) {
       symbol,
       asset_class: 'fx',
       side,
-      qty: qty.toFixed(2),
+      // MASSIVE_FX pairs trade in whole base-currency units (increment 1).
+      qty: String(Math.max(1, Math.round(qty))),
       type: 'market',
       time_in_force: 'gtc',
     }),
